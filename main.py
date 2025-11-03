@@ -13,7 +13,8 @@ class Book:
             return self.title == value.title and self.author == value.author
         return False
     
-book_obj = Book("The Great Gatsby", "F. Scott Fitzgerald")
-book_obj1 = Book("War and Peace", "Lev Tolstoy")
-print(book_obj)
-print(book_obj == book_obj1)
+
+class EBook(Book):
+    def __init__(self, title, author, file_size):
+        super().__init__(title, author)
+        self.file_size = file_size
