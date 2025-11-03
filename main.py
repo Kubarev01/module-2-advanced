@@ -1,20 +1,15 @@
 import multiprocessing
 import time
 
-def cpu_bound_task():
-    print("Процесс начал работу...")
-    result = sum(range(100_000_000))
+def cpu_bound_task(x):
+    print(f"Процесс #{x} начал работу...")
+    result = sum(range(100000000))
     print(f"Результат: {result}")
-    print("Процесс завершил работу.")
+    print(f"Процесс  #{x} завершил работу.")
 
 if __name__ == "__main__":
-    # Создаем процесс
-    print("Создаем новый процесс...")
-    process = multiprocessing.Process(target=cpu_bound_task)
-
-    # Запускаем процесс
-    process.start()
-    print("Основной поток продолжает выполнение...")
+    with multiprocessing.Pool(processes=10) as pool:
+        pool.map(cpu_bound_task, range(1,11))
 
     
  
