@@ -1,11 +1,20 @@
 import time
 
 
-def read_large_log(file_path):
-    with open(file_path, "r") as file:
-        for line in file:
-            yield line
+class DataBaseConnection():
+    def __enter__(self):
+        print('Connecting to database')
+        time.sleep(2)
+        return 'Connection'
 
-    
-if __name__ == "__main__":
-    read_large_log(file_path="example.txt")
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print('Closing database connection')
+        time.sleep(2)
+        print(exc_type, exc_val, exc_tb)
+
+def main():
+    with DataBaseConnection() as connection:
+        print(connection)
+
+if __name__ == '__main__':
+    main()
