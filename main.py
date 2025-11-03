@@ -1,20 +1,18 @@
+import time
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start_time = time.time()
+        result = func(*args, **kwargs)
+        end_time = time.time()
+        print(f"Execution time: {round(end_time - start_time,2)} seconds")
+        return result
+    return wrapper
 
 
-class Book:
-    def __init__(self, title, author):
-        self.title = title
-        self.author = author
-
-    def __repr__(self):
-        return f"{self.title} by {self.author}"
+@timer
+def task():
+    time.sleep(1)
     
-    def __eq__(self, value):
-        if isinstance(value, Book):
-            return self.title == value.title and self.author == value.author
-        return False
-    
-
-class EBook(Book):
-    def __init__(self, title, author, file_size):
-        super().__init__(title, author)
-        self.file_size = file_size
+if __name__ == "__main__":
+    task()
