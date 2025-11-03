@@ -1,15 +1,33 @@
 import multiprocessing
 import time
 
-def cpu_bound_task(x):
-    print(f"Процесс #{x} начал работу...")
-    result = sum(range(100000000))
-    print(f"Результат: {result}")
-    print(f"Процесс  #{x} завершил работу.")
+def producer(queue):
+    for i in range(5):
+        print(f"Производитель: отправляю {i}")
+        queue.put(i)
+        time.sleep(1)
+
+    queue.put(None)  
+
+
+def consumer(queue):
+    while True:
+        item = queue.get()
+        if item is None:  
+            break
+        print(f"Потребитель: получил {item}")
+
 
 if __name__ == "__main__":
-    with multiprocessing.Pool(processes=10) as pool:
-        pool.map(cpu_bound_task, range(1,11))
+    q = multiprocessing.Queue()
 
-    
- 
+    p1 = multiprocessing.Process(target=producer, args=(q,))
+    p2 = multiprocessing.Process(target=consumer, args=(q,))
+
+    p1.start()
+    p2.start()
+
+    p1.join()
+    p2.join()
+
+    print("Обмен данными завершён.")
